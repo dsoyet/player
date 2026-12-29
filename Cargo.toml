@@ -1,0 +1,23 @@
+[package]
+name = "player"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "player"
+path = "main.rs"
+
+[dependencies]
+anyhow = "1"
+ash = { version = "0.38", default-features = false, features = ["std"] }
+bytemuck = "1"
+pollster = "1"
+wgpu = { version = "=30.0.2", default-features = false, features = ["std", "vulkan", "wgsl"] }
+winit = { version = "=0.30.13", default-features = false, features = ["wayland", "rwh_06"] }
+
+[patch.crates-io]
+wgpu-hal = { path = "../hal" }
+
+[profile.release]
+opt-level = 1
+strip = "symbols"
