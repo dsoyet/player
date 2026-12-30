@@ -15,8 +15,11 @@ pollster = "1"
 wgpu = { version = "=30.0.2", default-features = false, features = ["std", "vulkan", "wgsl"] }
 winit = { version = "=0.30.13", default-features = false, features = ["wayland", "rwh_06"] }
 
+[build-dependencies]
+cc = "1"
+
 [patch.crates-io]
-wgpu-hal = { path = "../hal" }
+wgpu-hal = { git = "https://github.com/dsoyet/wgpu-hal", rev = "b3caa464ee4ca8d8123c97bcdeec93f727581f8b" }
 
 [profile.release]
 opt-level = 1

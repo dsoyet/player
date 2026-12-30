@@ -1082,6 +1082,7 @@ dependencies = [
  "anyhow",
  "ash",
  "bytemuck",
+ "cc",
  "pollster",
  "wgpu",
  "winit",
@@ -1799,6 +1800,7 @@ dependencies = [
 [[package]]
 name = "wgpu-hal"
 version = "30.0.2"
+source = "git+https://github.com/dsoyet/wgpu-hal?rev=b3caa464ee4ca8d8123c97bcdeec93f727581f8b#b3caa464ee4ca8d8123c97bcdeec93f727581f8b"
 dependencies = [
  "android_system_properties",
  "arrayvec",
