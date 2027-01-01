@@ -1,10 +1,15 @@
 [package]
-name = "player"
+name = "showtime"
 version = "0.1.0"
 edition = "2024"
+description = "A Wayland video player using VA-API, DRM PRIME, Vulkan and ALSA"
+repository = "https://github.com/dsoyet/player"
+license = "GPL-3.0-or-later"
+readme = "README.md"
+include = ["/*.rs", "/media.c", "/video.wgsl", "/README.md", "/Cargo.lock", "/LICENSE"]
 
 [[bin]]
-name = "player"
+name = "showtime"
 path = "main.rs"
 
 [dependencies]
@@ -17,9 +22,6 @@ winit = { version = "=0.30.13", default-features = false, features = ["wayland",
 
 [build-dependencies]
 cc = "1"
-
-[patch.crates-io]
-wgpu-hal = { git = "https://github.com/dsoyet/wgpu-hal", rev = "b3caa464ee4ca8d8123c97bcdeec93f727581f8b" }
 
 [profile.release]
 opt-level = 1

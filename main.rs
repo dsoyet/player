@@ -84,8 +84,8 @@ impl Player {
         let window = Arc::new(
             el.create_window(
                 Window::default_attributes()
-                    .with_name("player", "player")
-                    .with_title("Player")
+                    .with_name("showtime", "showtime")
+                    .with_title("Showtime")
                     .with_inner_size(LogicalSize::new(960., 540.)),
             )?,
         );
@@ -118,7 +118,7 @@ impl Player {
         let state = if self.paused { "Paused" } else { "Playing" };
         let mute = if self.muted { " muted" } else { "" };
         self.window.set_title(&format!(
-            "Player | {state} {:.2}s | {}%{mute} | {}",
+            "Showtime | {state} {:.2}s | {}%{mute} | {}",
             (self.position - self.start) as f64 / 1e6,
             self.level,
             self.name
@@ -318,7 +318,7 @@ impl ApplicationHandler for App {
 }
 
 fn main() -> Result<()> {
-    ensure!(env::args_os().len() == 2, "Usage: player FILE");
+    ensure!(env::args_os().len() == 2, "Usage: showtime FILE");
     let path = PathBuf::from(env::args_os().nth(1).unwrap());
     ensure!(path.is_file(), "Expected a regular local file");
     let mut app = App {
